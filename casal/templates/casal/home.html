@@ -7,6 +7,14 @@
 </head>
 <body>
     <p>Seja bem vindo:<strong>{{ user.username }}</strong></p>
+
+    {% if casal != None %}
+    <p> Você já faz parte de um casal: {{ casal.codigo_convite }} </p>
+
+    {% else %}
+    <p> Você ainda não criou um casal </p>
+    {% endif %}
+    
     <a href="/casal/logout/">Sair</a>
 </body>
 </html>

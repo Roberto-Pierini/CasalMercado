@@ -2,9 +2,12 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from .models import Casal
 
 
 # Create your views here.
+
+
 
 def cadastro(request):
     if request.method == 'POST':
@@ -41,8 +44,14 @@ def deslogar(request):
     logout(request)
     return redirect('/casal/login/')
 
+
 @login_required(login_url='/casal/login/')
 def home(request):
-    return render(request, 'casal/home.html')
+    try:
+        casal = request.user.criar_casal
+    except Casal.DoesNotExist:
+        casal = None
+
+    return render(request, 'casal/home.html', {'casal': casal})
 
     
